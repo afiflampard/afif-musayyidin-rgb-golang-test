@@ -1,0 +1,91 @@
+
+-- +migrate Up
+INSERT INTO gifts_rating (
+    id,
+    gift_id,
+    user_id,
+    rating,
+    created_at,
+    updated_at
+) VALUES
+(
+    '1f6a7e2b-9a3c-4f1b-9c52-8d4f6a3b2e11',
+    'c3b9b0c6-8d64-4c5e-9c35-1b29c3a8c1a1',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.5,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '2b9f6c3e-7a4d-4e2f-9c81-5a6b8d1f2e34',
+    'f2d1cbb2-2e6f-4c74-9e72-0a0f64a4b8c2',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.0,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '3c8a2f9e-5b6d-4a1c-9e73-7f8b1a6d2c45',
+    '9a4f6b3e-4b91-4e6c-9e2a-6d9b0f4c7a31',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.8,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '4d1f8b6c-2a7e-4c93-9f56-5a3c7e8b1d29',
+    '3d7c9e2a-1b64-4a93-8c4d-6e5b2a1f9d87',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    3.9,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '5a9c7d1e-4f2b-4e83-9b6d-8c5f3a1d2e74',
+    '6a2f8b1e-0d5c-4a67-9e34-8b9d6c3f1e52',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.2,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '6e4a3b9f-8c1d-4f52-9a7e-2b5c6d1f3e68',
+    'b1f6c9e4-3a52-4d7b-8e91-2c4f0a6d9b83',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.6,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '7f3d8a6c-5b9e-4d21-9a6f-1c2e4b7d8f35',
+    'e5a2c1f7-9d3b-4a68-8f91-6c0e2b4a9d15',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.1,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '8b2e9d7a-6c5f-4a83-9d1b-3e8f4a6c2d91',
+    '8c9d7a1f-6b2e-4c3a-9f15-0e4b8a6d2c91',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.7,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '9c6f5a2d-8e1b-4d73-9c5a-7b3e2f1d4a86',
+    '4b8c1a9e-7d2f-4c6a-9e35-0b5f6d3a2c17',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    3.8,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'a1d8c9f2-5b6e-4a73-9f8c-7e3d2b6a1c54',
+    '0a9c6d2f-4b7e-4c31-8e95-1b3f2a6d9c48',
+    'bab3aa3f-a474-4fcf-b0e6-9e90e835839c',
+    4.4,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+

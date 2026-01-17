@@ -1,0 +1,79 @@
+
+-- +migrate Up
+INSERT INTO gifts_stock (
+    id,
+    gift_id,
+    stock,
+    created_at,
+    updated_at
+) VALUES
+(
+    'a91b3d2c-6f84-4b92-9a3e-1c2d4f5e6a01',
+    'c3b9b0c6-8d64-4c5e-9c35-1b29c3a8c1a1',
+    100,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'b12e4c6f-9a5d-4e83-8f2c-3a6b1d9e402a',
+    'f2d1cbb2-2e6f-4c74-9e72-0a0f64a4b8c2',
+    75,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'c23f5a1e-7d4b-4c92-9e83-6a2b1f4d503b',
+    '9a4f6b3e-4b91-4e6c-9e2a-6d9b0f4c7a31',
+    120,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'd34a6b2c-1f9e-4a73-8d5b-7c6e2f3a604c',
+    '3d7c9e2a-1b64-4a93-8c4d-6e5b2a1f9d87',
+    60,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'e45b7c3d-2a6f-4d81-9e4c-8f1a2b5d705d',
+    '6a2f8b1e-0d5c-4a67-9e34-8b9d6c3f1e52',
+    90,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'f56c8d4e-3b1a-4f92-8e5d-9a2c6b7d806e',
+    'b1f6c9e4-3a52-4d7b-8e91-2c4f0a6d9b83',
+    40,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '0a67d9e5-4c2b-4a83-9f6e-1d3b8c7a907f',
+    'e5a2c1f7-9d3b-4a68-8f91-6c0e2b4a9d15',
+    110,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '1b78eaf6-5d3c-4b94-8a7f-2e4d9c8b0180',
+    '8c9d7a1f-6b2e-4c3a-9f15-0e4b8a6d2c91',
+    55,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '2c89fb07-6e4d-4c85-9b80-3f5a1d9e1291',
+    '4b8c1a9e-7d2f-4c6a-9e35-0b5f6d3a2c17',
+    130,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '3d9a0c18-7f5e-4d96-8c91-4a6b2e1f23a2',
+    '0a9c6d2f-4b7e-4c31-8e95-1b3f2a6d9c48',
+    70,
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);

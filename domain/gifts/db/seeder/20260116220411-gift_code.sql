@@ -1,0 +1,91 @@
+
+-- +migrate Up
+INSERT INTO gifts_code (
+    id,
+    gift_id,
+    code,
+    expired_at,
+    created_at,
+    updated_at
+) VALUES
+(
+    'aa1b2c3d-4e5f-4a91-8c01-111111111111',
+    'c3b9b0c6-8d64-4c5e-9c35-1b29c3a8c1a1',
+    'GIFT-CODE-001',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'bb2c3d4e-5f6a-4b82-9d02-222222222222',
+    'f2d1cbb2-2e6f-4c74-9e72-0a0f64a4b8c2',
+    'GIFT-CODE-002',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'cc3d4e5f-6a7b-4c73-8e03-333333333333',
+    '9a4f6b3e-4b91-4e6c-9e2a-6d9b0f4c7a31',
+    'GIFT-CODE-003',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'dd4e5f6a-7b8c-4d64-9f04-444444444444',
+    '3d7c9e2a-1b64-4a93-8c4d-6e5b2a1f9d87',
+    'GIFT-CODE-004',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'ee5f6a7b-8c9d-4e55-8a05-555555555555',
+    '6a2f8b1e-0d5c-4a67-9e34-8b9d6c3f1e52',
+    'GIFT-CODE-005',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    'ff6a7b8c-9d0e-4f46-9b06-666666666666',
+    'b1f6c9e4-3a52-4d7b-8e91-2c4f0a6d9b83',
+    'GIFT-CODE-006',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '0a7b8c9d-0e1f-4a37-8c07-777777777777',
+    'e5a2c1f7-9d3b-4a68-8f91-6c0e2b4a9d15',
+    'GIFT-CODE-007',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '1b8c9d0e-1f2a-4b28-9d08-888888888888',
+    '8c9d7a1f-6b2e-4c3a-9f15-0e4b8a6d2c91',
+    'GIFT-CODE-008',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '2c9d0e1f-2a3b-4c19-8e09-999999999999',
+    '4b8c1a9e-7d2f-4c6a-9e35-0b5f6d3a2c17',
+    'GIFT-CODE-009',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+),
+(
+    '3d0e1f2a-3b4c-4d10-9f10-aaaaaaaaaaaa',
+    '0a9c6d2f-4b7e-4c31-8e95-1b3f2a6d9c48',
+    'GIFT-CODE-010',
+    CURRENT_TIMESTAMP + INTERVAL '1 year',
+    CURRENT_TIMESTAMP,
+    CURRENT_TIMESTAMP
+);
+

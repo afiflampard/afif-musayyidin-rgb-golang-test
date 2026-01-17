@@ -1,0 +1,490 @@
+{
+	"info": {
+		"_postman_id": "001c243a-ae97-4fba-85bc-8b7a1caab7ff",
+		"name": "test-rolling-glory",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "40189759"
+	},
+	"item": [
+		{
+			"name": "create-user",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"name\": \"Afif\",\n    \"email\": \"fifa@google.com\",\n    \"password\": \"test123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/users/create",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"create"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"email\": \"fifa@google.com\",\n    \"password\": \"test123\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/users/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"users",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Mug Custom\",\n  \"image_url\": \"https://cdn.example.com/images/mug.png\",\n  \"price\": 75000\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						""
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-gift-list",
+			"protocolProfileBehavior": {
+				"disableBodyPruning": true
+			},
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Mug Custom\",\n  \"image_url\": \"https://cdn.example.com/images/mug.png\",\n  \"price\": 75000\n}"
+				},
+				"url": {
+					"raw": "GET http://localhost:8080/gifts?limit=10&page=1",
+					"protocol": "GET http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts"
+					],
+					"query": [
+						{
+							"key": "limit",
+							"value": "10"
+						},
+						{
+							"key": "page",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "get-gift-id",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/gifts/744f35ab-5a27-4fe2-8588-57772b1df1f9",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"744f35ab-5a27-4fe2-8588-57772b1df1f9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "put-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"name\": \"Tumbler Stainless Premium\",\n  \"image_url\": \"https://cdn.example.com/images/tumbler-premium.png\",\n  \"price\": 120000\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/744f35ab-5a27-4fe2-8588-57772b1df1f9",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"744f35ab-5a27-4fe2-8588-57772b1df1f9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "patch-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PATCH",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"price\": 95000\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/744f35ab-5a27-4fe2-8588-57772b1df1f9",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"744f35ab-5a27-4fe2-8588-57772b1df1f9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "delete-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/gifts/744f35ab-5a27-4fe2-8588-57772b1df1f9",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"744f35ab-5a27-4fe2-8588-57772b1df1f9"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-stock-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"gift_id\": \"a0aae2dc-5fd7-4d26-8737-871520d4a1be\",\n  \"stock\": 7\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/create/stock",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"create",
+						"stock"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "gift-redeem",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJhYjNhYTNmLWE0NzQtNGZjZi1iMGU2LTllOTBlODM1ODM5YyIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJmaWZhQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NTg3MTgsImlhdCI6MTc2ODU3MjMxOH0.UFKiDi1jbvMOtF_ox7PW9Rtfos9VBNC3uKXWYuzLC2g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n    \"gift_code\": \"GIFT-NEWYEAR-2026\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/a0aae2dc-5fd7-4d26-8737-871520d4a1be/redeem",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"a0aae2dc-5fd7-4d26-8737-871520d4a1be",
+						"redeem"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-code-gift",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"gift_id\": \"a0aae2dc-5fd7-4d26-8737-871520d4a1be\",\n  \"code\": \"GIFT-NEWYEAR-2026\",\n  \"expired_at\": \"2026-12-31T23:59:59Z\"\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/create/code",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"create",
+						"code"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "create-gift-rating",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImJhYjNhYTNmLWE0NzQtNGZjZi1iMGU2LTllOTBlODM1ODM5YyIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJmaWZhQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NTg3MTgsImlhdCI6MTc2ODU3MjMxOH0.UFKiDi1jbvMOtF_ox7PW9Rtfos9VBNC3uKXWYuzLC2g",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"rating\": 4.3\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/a0aae2dc-5fd7-4d26-8737-871520d4a1be/rating",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"a0aae2dc-5fd7-4d26-8737-871520d4a1be",
+						"rating"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "redeem-bulk",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6ImFiM2ViOWRmLTFmMmItNDU0YS04NzZhLTgzMDVkZDM2ZWQ4ZSIsIm5hbWUiOiJBZmlmIiwiZW1haWwiOiJhZmlmQGdvb2dsZS5jb20iLCJleHAiOjE3Njg2NDQzMTQsImlhdCI6MTc2ODU1NzkxNH0.GX0HMMecSxP7jF2uEedg9UMahpkpW9PqOBQm--wzhE4",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "[\n    {\n        \"gift_id\": \"216b54c4-90ca-44e3-b6b1-0796a403e502\",\n        \"gift_code\": \"GIFT-NEWYEAR-2026\"\n    },\n    {\n        \"gift_id\": \"2b8e1150-1c45-4030-9c1a-c62750b352f6\",\n        \"gift_code\": \"GIFT-NEWYEAR-2026\"\n    }\n]",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/gifts/redeem",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"gifts",
+						"redeem"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

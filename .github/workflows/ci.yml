@@ -1,0 +1,101 @@
+name: CI
+
+on:
+  push:
+    branches: [ master, develop ]
+  pull_request:
+    branches: [ master, develop ]
+
+jobs:
+  ci:
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:15
+        ports:
+          - 5432:5432
+        env:
+          POSTGRES_USER: hertz_user
+          POSTGRES_PASSWORD: hertz_pass
+          POSTGRES_DB: hertz_db
+        options: >-
+          --health-cmd="pg_isready -U hertz_user -d hertz_db"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+      elasticsearch:
+        image: docker.elastic.co/elasticsearch/elasticsearch:7.17.22
+        ports:
+          - 9200:9200
+        env:
+          discovery.type: single-node
+          ES_JAVA_OPTS: "-Xms512m -Xmx512m"
+        options: >-
+          --health-cmd="curl -s http://localhost:9200 >/dev/null"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=10
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Go
+        uses: actions/setup-go@v5
+        with:
+          go-version: '1.22'
+          cache: true
+
+      - name: Install tools
+        run: |
+          go install github.com/swaggo/swag/cmd/swag@latest
+          go install github.com/rubenv/sql-migrate/...@latest
+
+      - name: Generate Swagger docs
+        run: swag init -g main.go -o ./docs
+
+      - name: Setup ENV for Integration Test
+        run: |
+          echo "APP_NAME=HertzApp" >> .env
+          echo "PORT=8080" >> .env
+          echo "DB_HOST=localhost" >> .env
+          echo "DB_PORT=5432" >> .env
+          echo "DB_USER=hertz_user" >> .env
+          echo "DB_PASSWORD=hertz_pass" >> .env
+          echo "DB_NAME=hertz_db" >> .env
+          echo "JWT_SECRET=supersecret" >> .env
+          echo "ELASTIC_URL=http://localhost:9200" >> .env
+
+      - name: Install dependencies
+        run: go mod tidy
+
+      - name: Run DB Migrations
+        run: |
+          echo "Running users migrations..."
+          sql-migrate up -config=domain/users/dbconfig.yml -env=development
+
+          echo "Running gifts migrations..."
+          sql-migrate up -config=domain/gifts/dbconfig.yml -env=development
+
+      - name: Run Integration Tests
+        run: |
+          go test ./... -v
+
+      - name: Set Docker Image Tag
+        run: |
+          echo "IMAGE_TAG=ci-${GITHUB_SHA::7}" >> $GITHUB_ENV
+
+      - name: Build Docker Image
+        run: |
+          docker build -t afifmusyayyidin32/testing-myapp:${IMAGE_TAG} .
+
+      - name: Login Docker Hub
+        run: |
+          echo "${{ secrets.DOCKER_PASSWORD }}" | docker login \
+            -u "${{ secrets.DOCKER_USERNAME }}" --password-stdin
+
+      - name: Push Docker Image
+        run: |
+          docker push afifmusyayyidin32/testing-myapp:${IMAGE_TAG}

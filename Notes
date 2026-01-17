@@ -1,0 +1,23 @@
+Gin
+Echo
+
+Echo 
+
+handler -> service -> domain -> repository
+
+c gin.Context 
+c echo.Context
+
+router = router
+handler = http
+service = controller
+domain = logic
+repository = db
+
+
+Service A -> Service B
+Service A = menerima 500 100 batch -> event driven -> 5 request 
+5 pod Service
+
+
+
