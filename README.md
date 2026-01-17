@@ -1,6 +1,6 @@
-# Kumparan Test Project
+# Rolling Glory Test Project
 
-This repository contains the backend service for the Kumparan Test project, built with Go and the Hertz framework. It follows a Domain-Driven Design (DDD) architecture and includes a complete setup for local development and deployment.
+This repository contains the backend service for the Rolling Glory Test project, built with Go and the Hertz framework. It follows a Domain-Driven Design (DDD) architecture and includes a complete setup for local development and deployment.
 
 ## Tech Specs & Libraries
 

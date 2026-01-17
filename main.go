@@ -5,7 +5,6 @@ import (
 
 	"github.com/afif-musyayyidin/hertz-boilerplate/api/router"
 	"github.com/afif-musyayyidin/hertz-boilerplate/config"
-	_ "github.com/afif-musyayyidin/hertz-boilerplate/docs"
 	"github.com/afif-musyayyidin/hertz-boilerplate/domain/infra"
 	"github.com/cloudwego/hertz/pkg/app/server"
 	hertzSwagger "github.com/hertz-contrib/swagger"
